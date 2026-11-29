@@ -25,7 +25,7 @@ from sultan.api import Sultan  # type: ignore
 from controller import RED, log, print_and_exit
 
 # https://get.docker.com
-EXPECTED_DOCKER_SCRIPT_MD5 = "21991ad5158db696823e3fd54eab00da"
+EXPECTED_DOCKER_SCRIPT_MD5 = "21b071a08776a07536025f739e756ea5"
 
 # https://github.com/docker/compose/releases
 COMPOSE_VERSION = "v2.24.6"
