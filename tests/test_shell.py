@@ -51,8 +51,8 @@ def test_all(capfd: Capture, faker: Faker) -> None:
     exec_command(
         capfd,
         "shell backend invalid",
-        "The command execution was terminated by command cannot be invoked. "
-        "Exit code is 126",
+        "The command execution was terminated by command not found. "
+        "Exit code is 127",
     )
 
     exec_command(
