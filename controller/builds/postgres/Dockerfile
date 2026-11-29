@@ -9,6 +9,9 @@ RUN test -n "$CURRENT_GID"
 RUN apk update --no-cache && apk upgrade --no-cache && apk add --no-cache shadow
 
 COPY --chmod=555 ./pgs_init.sh /docker-entrypoint-initdb.d/setup-my-schema.sh
+# Create the folder explicitly, otherwise COPY --chmod also applies 444 to it
+# and postgres is not able to access its configuration file
+RUN mkdir -p /etc/postgresql
 # permissions to others are required because postgres does not run with CURRENT_UID
 # read to all
 COPY --chmod=444 ./postgresql.conf /etc/postgresql/postgresql.conf
